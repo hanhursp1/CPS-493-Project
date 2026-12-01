@@ -17,3 +17,5 @@ class User {
 		return this.pass === pass
 	}
 }
+
+module.exports = User

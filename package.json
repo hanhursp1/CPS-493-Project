@@ -1,0 +1,30 @@
+{
+  "name": "cps-493-project",
+  "version": "1.0.0",
+  "description": "The goal of this site is to be a 2000s style virtual pet website in the style/spirit of something like neopets. Users will be able to register and login, create new pets, view and share their pets, and later down the line they may even be able to play games with them. In typical fashion with me and my autism, the pets will be dinosaurs, and the whole website will take on a fossil motif.",
+  "homepage": "https://github.com/hanhursp1/CPS-493-Project#readme",
+  "bugs": {
+    "url": "https://github.com/hanhursp1/CPS-493-Project/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hanhursp1/CPS-493-Project.git"
+  },
+  "type": "commonjs",
+  "main": "pet.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+	"dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

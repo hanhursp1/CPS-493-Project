@@ -45,14 +45,12 @@
 		const productlist = document.getElementById("productlist")
 		products.forEach(product => {
 			const node = document.createElement("li")
-			node.innerText = product.name
+			node.textContent = `${product.name}: ${product.price}`
 			productlist.append(node)
 		});
 	})
 	.catch(err => {
 		console.log(`Error Occurred: ${err}`)
 	})
-
-	get_products()
 </script>
 </html>
