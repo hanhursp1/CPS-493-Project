@@ -4,7 +4,6 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="stylesheet" href="style.css">
-	<script src="pet.js"></script>
 	<title>Adopt a Pet</title>
 </head>
 <body>
@@ -33,7 +32,10 @@
 					<input type="text" id="name" name="name">
 					<br>
 					<label for="species">Species</label>
-					<input type="text" id="species" name="species">
+					<select name="species" id="species">
+						<option value="s_stenops">Stegosaurus Stenops</option>
+						<option value="p_walkeri">Parasaurolophus Walkeri</option>
+					</select>
 					<br>
 					<input type="submit" value="Submit">
 				</form>
@@ -42,13 +44,25 @@
 		<div class="sidebar"></div>
 	</main>
 </body>
-<script>
+<script type="module">
+	import {Pet} from "./scripts/pet.js"
+	import {adoptPet} from "./scripts/api.js"
+
 	document.getElementById("adoption-form").addEventListener('submit', (e) => {
 		e.preventDefault()
 
 		const values = e.target
-		const pet = new Pet(0, values.name.value, values.species.value)
+		const pet = new Pet({
+			name: values.name.value,
+			species: values.species.value,
+			variant: 0
+		})
+
+		pet.defaultAppearance()
+		pet.defaultHunger()
 		console.log(pet)
+
+		adoptPet(pet)
 	})
 </script>
 </html>

@@ -1,6 +1,7 @@
 {
 	"genus": "Stegosaurus",
 	"species": "Stenops",
+	"basicSprite": "fg/{variant}",
 	"layers": [
 		{
 			"name": "fg",

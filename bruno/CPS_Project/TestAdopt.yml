@@ -5,23 +5,21 @@ info:
 
 http:
   method: POST
-  url: http://localhost:3000/pets/adopt
+  url: http://localhost:3000/api/pets/adopt
   body:
     type: json
     data: |-
       {
         "user": {
-          "username": "h",
-          "password": "h"
+          "username": "guy2",
+          "password": "guy2"
         },
         "pet": {
-          "name": "Jum",
-          "appearance": {
-            "speciesID": "s_stenops",
-            "mainColor": "FFFFFFFF",
-            "secondaryColor": "000000FF",
-            "variant": 0
-          }
+          "name": "Jim2",
+          "speciesID": "s_stenops",
+          "mainColor": "ABCDEFFF",
+          "secondaryColor": "000000FF",
+          "variant": 0
         }
       }
   auth: inherit

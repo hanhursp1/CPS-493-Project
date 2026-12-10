@@ -5,14 +5,14 @@ info:
 
 http:
   method: POST
-  url: http://localhost:3000/users/register
+  url: http://localhost:3000/api/users/register
   body:
     type: json
     data: |-
       {
-        "email": "h",
-        "username": "h",
-        "password": "h"
+        "email": "guy2",
+        "username": "guy2",
+        "password": "guy2"
       }
   auth: inherit
 

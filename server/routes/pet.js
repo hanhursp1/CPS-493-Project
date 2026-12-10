@@ -28,7 +28,7 @@ pet_routes.post('/adopt', async(req, res) => {
 		}
 
 		const pet = new Pet(req.body.pet)
-		const result = await PetAPI.createPet(pet, user)
+		const result = new Pet(await PetAPI.createPet(pet, user))
 		console.log(result)
 
 		// Send the pet back over!
@@ -43,20 +43,11 @@ pet_routes.post('/adopt', async(req, res) => {
 pet_routes.get('/:petID', async(req, res) => {
 	try {
 		const petID = parseInt(req.params.petID)
-		res.send((await PetAPI.getFullPetInfo(petID)).toJSON())
+		res.send((new Pet(await PetAPI.getPetWithID(petID))).toJSON())
 	} catch (err) {
 		res.status(401).send({message: err.message})
 	}
 })
-
-// pet_routes.get('/:petID/hunger', async(req, res) => {
-// 	try {
-// 		const petID = parseInt(req.params.petID)
-// 		res.send((await PetAPI.checkHunger(petID)).toJSON())
-// 	} catch (err) {
-// 		res.status(401).send({message: err.message})
-// 	}
-// })
 
 pet_routes.post('/:petID/feed', async(req, res) => {
 	try {

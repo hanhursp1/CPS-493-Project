@@ -4,6 +4,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="stylesheet" href="style.css">
+	<script type="module" src="scripts/api.js"></script>
 	<title>Log In</title>
 </head>
 <body>
@@ -27,7 +28,7 @@
 			<div class="section-fg login">
 				<h2><b>Log In</b> to your account</h2>
 				<form id="login-form">
-					<label for="uname">e-mail</label>
+					<label for="uname">Username</label>
 					<input type="text" id="uname" name="uname">
 					<br>
 					<label for="passwd">Password</label>
@@ -40,17 +41,26 @@
 		<div class="sidebar"></div>
 	</main>
 </body>
-<script>
-	document.getElementById("login-form").addEventListener('submit', (e) => {
+<script type="module">
+	import { login, getStoredCredentials } from "./scripts/api.js"
+
+	document.getElementById("login-form").addEventListener('submit', async (e) => {
 		e.preventDefault()
 
 		const values = e.target
-		const login = {
-			email: values.uname.value,
+		const credentials = {
+			username: values.uname.value,
 			password: values.passwd.value
 		}
-		console.log(login);
-		
+		console.log(credentials);
+
+		await login(credentials.username, credentials.password)
+
+		let user = getStoredCredentials()
+		console.log(user)
+		if (user) {
+
+		}
 	})
 </script>
 </html>

@@ -1,5 +1,6 @@
 import express from 'express'
 import { UserAPI } from '../models/user_api.js'
+import { PetAPI } from '../models/pet_api.js'
 
 export const user_routes = express.Router()
 
@@ -40,6 +41,28 @@ user_routes.delete('/delete', async (req, res) => {
 		const user_info = new UserAPI(req.body)
 		user_info.delete()
 		res.send({success: true})
+	} catch (err) {
+		res.status(401).send({message: err.message})
+	}
+})
+
+
+user_routes.get('/:userID', async (req, res) => {
+	try {
+		const userID = parseInt(req.params.userID)
+		const user = UserAPI.getUserByID(userID)
+		res.send(user.sanitize().toJSON())
+	} catch (err) {
+		res.status(401).send({message: err.message})
+	}
+})
+
+user_routes.get('/:userID/pets', async (req, res) => {
+	try {
+		const userID = parseInt(req.params.userID)
+		// const user = UserAPI.getUserByID(userID)
+		const pets = await PetAPI.getWithOwner(userID)
+		res.send(pets)
 	} catch (err) {
 		res.status(401).send({message: err.message})
 	}

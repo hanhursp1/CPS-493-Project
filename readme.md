@@ -39,3 +39,50 @@ All created tables listed
 Description of table `User`
 
 ![User description](/Assignment/DatabaseCreation/DescribeUser.png)
+
+## How to run
+
+### Step 1: Setting Up MariaDB or MySQL
+
+This will vary based on your OS. For me, I followed the following steps on Arch Linux
+
+1.1: Installing MariaDB
+
+Execute the following command: `sudo pacman -S mariadb`
+
+Enter your password when prompted
+
+1.2: Activate MariaDB
+
+Execute the following command to finish setting up MariaDB: `sudo mariadb-install-db --user=mysql --basedir=/usr --datadir=/var/lib/mysql`
+
+Then, enable the daemon with `sudo systemctl start mariadb` (You may need to do this every time you reboot)
+
+1.3: Create database
+
+Log into maria db: `mariadb -u root -p` and enter the password
+
+Create the database with the `CREATE DATABASE {Databse Name};` command
+
+If you encounter any problems with this, or you need to reset the root password (which I needed to do a few times) consult the [Arch wiki](https://wiki.archlinux.org/title/MariaDB#Troubleshooting)
+
+### Step 2: Setting up the repository
+
+2.1: Clone the repository with `git clone`
+
+2.2: Install the required packages with `npm i`
+
+2.3: Fill out the appropriate information in your .env file. An example config would be:
+
+`
+MYSQL_HOST = "localhost"
+MYSQL_USERNAME = "root"
+MYSQL_PSWD = "{Your Password}"
+MYSQL_DB = "{Database Name}"
+`
+
+### Step 3: Run the project
+
+3.1: Run the command: `npm run dev`
+
+Connect to the frontend at `http://localhost:3000/`

@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: http://localhost:3000/pets/12/feed
+  url: http://localhost:3000/api/pets/1/feed
   body:
     type: json
     data: |-

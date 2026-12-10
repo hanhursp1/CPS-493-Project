@@ -1,7 +1,7 @@
-import {PetHunger} from "../../public/scripts/pet.js"
+// import {PetHunger} from "../../public/scripts/pet.js"
 import con from "./db_connect.js"
 
-import {Pet} from "../../public/scripts/pet.js"
+import {calculateHunger, Pet} from "../../public/scripts/pet.js"
 
 const PET_TABLE = "Pet"
 const PET_STATS_TABLE = "PetStats"
@@ -64,24 +64,40 @@ export class PetAPI {
 		await con.query(sql)
 	}
 
-	static async getAllPets() {
-		let query = `SELECT * FROM ${PET_TABLE} as Pet
-		LEFT JOIN ${PET_APPEARANCE_TABLE} as Appear
-		ON Appear.petID = Pet.id
-		LEFT JOIN ${PET_HUNGER_TABLE} as Hunger
-		ON Hunger.petID = Pet.id;`
+	static async makeQuery(clause, args) {
+		// Make a query into EVERY pet table
 
-		return await con.query(query)
+		let query = `SELECT * FROM ${PET_TABLE} AS Pet
+		LEFT JOIN ${PET_APPEARANCE_TABLE} as Appearance
+		ON Appearance.petID = Pet.id
+		LEFT JOIN ${PET_HUNGER_TABLE} as Hunger
+		ON Hunger.petID = Pet.id
+		${clause}
+		;`
+
+		return await con.query(query, args)
+	}
+
+	static async getAllPets() {
+		return PetAPI.makeQuery("")
 	}
 
 	static async getWithOwner(ownerID) {
-		let query = `SELECT * FROM ${PET_TABLE} WHERE ownerID=?;`
+		// let query = `SELECT * FROM ${PET_TABLE} WHERE ownerID=?;`
 
-		// There can be multiple, so return the array as-is
-		return await con.query(query, [ownerID])
+		// // There can be multiple, so return the array as-is
+		// return await con.query(query, [ownerID])
+		return await PetAPI.makeQuery("WHERE Pet.ownerID=?", [ownerID])
 	}
 
 	static async getPetWithID(id) {
+		// let query = `SELECT * FROM ${PET_TABLE} WHERE id=?;`
+
+		// return (await con.query(query, [id]))[0]
+		return (await PetAPI.makeQuery("WHERE Pet.id=?", [id]))[0]
+	}
+
+	static async getJustPetWithID(id) {
 		let query = `SELECT * FROM ${PET_TABLE} WHERE id=?;`
 
 		return (await con.query(query, [id]))[0]
@@ -100,44 +116,32 @@ export class PetAPI {
 		return (await con.query(query, [petID]))[0]
 	}
 
-	static async updateHunger(petID, hunger) {
+	static async updateHunger(pet) {
 		let query = `UPDATE ${PET_HUNGER_TABLE} SET hunger=?, lastFed=? WHERE petID=?;`
 
-		await con.query(query, [hunger.hunger, hunger.lastFed, petID])
+		await con.query(query, [pet.hunger, pet.lastFed, pet.id])
 	}
 
-	static async getFullPetInfo(petID) {
-		// I have yet to find a way to create a composite of sorts
-		// from a single query (i.e. store appearance in its own "appearance"
-		// field), so we'll do this manually lol
-		const petInfo = await PetAPI.getPetWithID(petID)
-		return new Pet({
-			...petInfo,
-			"appearance": (await PetAPI.getAppearance(petID)),
-			"hunger": (await PetAPI.getHunger(petID))
-		})
-	} 
-
-	static async createHunger(petID, hunger) {
+	static async createHunger(petInfo) {
 		let hungerQuery = `INSERT INTO ${PET_HUNGER_TABLE}(petID, hunger, lastFed, hungerRate)
 		VALUES (?, ?, ?, ?);`
 
 		await con.query(hungerQuery, [
-			petID,
-			hunger.hunger, hunger.lastFed, hunger.hungerRate
+			petInfo.id,
+			petInfo.hunger, petInfo.lastFed, petInfo.hungerRate
 		])
 	}
 
-	static async createAppearance(petID, appearance) {
+	static async createAppearance(petInfo) {
 		let appearanceQuery = `INSERT INTO ${PET_APPEARANCE_TABLE}(petID, speciesID, mainColor, secondaryColor, variant)
 		VALUES (?, ?, ?, ?, ?)`
 
 		await con.query(appearanceQuery, [
-			petID,
-			appearance.speciesID,
-			i32FromHex(appearance.mainColor),
-			i32FromHex(appearance.secondaryColor),
-			appearance.variant
+			petInfo.id,
+			petInfo.speciesID,
+			i32FromHex(petInfo.mainColor),
+			i32FromHex(petInfo.secondaryColor),
+			petInfo.variant
 		])
 	}
 
@@ -147,9 +151,10 @@ export class PetAPI {
 
 		petInfo.timeBorn = Math.floor(Date.now() / 1000)
 		petInfo.ownerID = owner.id
-		petInfo.hunger = PetHunger.default()
+		petInfo.defaultHunger()
 
 		// TODO: Get a random appearance for the pet!
+		petInfo.defaultAppearance()
 
 		// Insert our pet and get the id (I think this is how you do it?)
 		// https://sidorares.github.io/node-mysql2/docs/examples/queries/simple-queries/insert#resultsetheader
@@ -160,10 +165,10 @@ export class PetAPI {
 		console.log(newID)
 		petInfo.id = newID
 
-		await PetAPI.createHunger(petInfo.id, petInfo.hunger)
-		await PetAPI.createAppearance(petInfo.id, petInfo.appearance)
+		await PetAPI.createHunger(petInfo)
+		await PetAPI.createAppearance(petInfo)
 
-		return PetAPI.getFullPetInfo(petInfo.id)
+		return PetAPI.getPetWithID(petInfo.id)
 	}
 
 	static async checkHunger(petID) {
@@ -188,16 +193,16 @@ export class PetAPI {
 
 	static async feed(petID, amount) {
 		// Get the hunger
-		const hunger = new PetHunger(await PetAPI.getHunger(petID))
-		console.log(hunger)
+		const pet = new Pet(await PetAPI.getPetWithID(petID))
+		console.log(pet)
 
 		// Update its value
-		hunger.hunger = Math.max(hunger.calculateHunger() - amount, 0)
-		hunger.lastFed = Math.floor(Date.now() / 1000)
+		pet.hunger = Math.max(pet.calculateHunger() - amount, 0)
+		pet.lastFed = Math.floor(Date.now() / 1000)
 
-		PetAPI.updateHunger(petID, hunger)
+		PetAPI.updateHunger(pet)
 
-		return hunger
+		return pet
 	}
 
 }

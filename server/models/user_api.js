@@ -112,9 +112,9 @@ export class UserAPI {
 
 	static async getUserByID(id) {
 		let query = `SELECT * FROM ${USER_TABLE} WHERE id=?`
-		let user = await con.query(query, [id])[0]
-		if (user[0]) {
-			return new UserAPI(user[0])
+		let user = (await con.query(query, [id]))[0]
+		if (user) {
+			return new UserAPI(user)
 		}
 		return null
 	}
