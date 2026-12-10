@@ -10,19 +10,20 @@
     "type": "git",
     "url": "git+https://github.com/hanhursp1/CPS-493-Project.git"
   },
-  "type": "commonjs",
+  "type": "module",
   "main": "pet.js",
   "directories": {
     "doc": "docs"
   },
   "scripts": {
-	"dev": "nodemon index.js",
+    "dev": "nodemon index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "mysql2": "^3.26.0"
+    "mysql2": "^3.26.4"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

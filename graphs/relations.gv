@@ -8,7 +8,6 @@ digraph {
         <td port="USERNAME">Username</td>
         <td port="EMAIL">EMail</td>
         <td port="PASSWORDHASH">PasswordHash</td>
-        <td port="PASSWORDSALT">PasswordSalt</td>
     </tr>
 </table>
     >]

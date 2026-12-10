@@ -1,0 +1,12 @@
+{
+	"genus": "Psittacosaurus",
+	"species": "Mongoliensis",
+	"layers": [
+		{
+			"name": "fg",
+			"path": "fg/{variant}",
+			"modulate": "{mainColor}",
+			"z-order": 100
+		}
+	]
+}

@@ -4,7 +4,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="stylesheet" href="style.css">
-	<script src="user.js"></script>
+	<script type="module" src="./scripts/user.js"></script>
 	<title>Register</title>
 </head>
 <body>
@@ -89,7 +89,7 @@
 		e.preventDefault()
 
 		const values = e.target
-		const user = new User(0, values.namefirst.value, values.namelast.value, values.email.value, values.uname.value, values.passwd.value)
+		const user = new User({})
 		
 		const confirm = user.confirmPass(values.passwd_conf.value)
 		console.log(user)

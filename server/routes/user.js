@@ -1,15 +1,46 @@
-const express = require('express')
-const User = require('../models/user')
+import express from 'express'
+import { UserAPI } from '../models/user_api.js'
 
-const router = express.Router()
+export const user_routes = express.Router()
 
-router.get('/', (req, res) => {
+user_routes.get('/', async (req, res) => {
 	try {
-		const user = new User(0, "John", "Example", "example@gmail.com", "example123", "secretPassword!")
-		res.send([user])
+		const users = await UserAPI.getAllUsers()
+		res.send(users)
 	} catch (err) {
 		res.status(401).send({message: err.message})
 	}
 })
 
-module.exports = router
+user_routes.post('/login', async (req, res) => {
+	try {
+		console.log(req.body)
+		const user = await UserAPI.login(req.body.username, req.body.password)
+		console.log(user)
+		res.send(user.sanitize().toJSON())
+	} catch (err) {
+		res.status(401).send({message: err.message})
+	}
+})
+
+user_routes.post('/register', async (req, res) => {
+	try {
+		console.log(req.body)
+		const user_info = new UserAPI(req.body)
+		const user = await user_info.register()
+		res.send(user.sanitize().toJSON())
+	} catch (err) {
+		res.status(401).send({message: err.message})
+	}
+})
+
+user_routes.delete('/delete', async (req, res) => {
+	try {
+		console.log(req.body)
+		const user_info = new UserAPI(req.body)
+		user_info.delete()
+		res.send({success: true})
+	} catch (err) {
+		res.status(401).send({message: err.message})
+	}
+})
