@@ -13,7 +13,7 @@
 		<div class="section-bg section-logo">
 			<h3>Logo Goes Here</h3>
 		</div>
-		<nav class="section-bg">
+		<nav class="section-bg" id="navigation">
 			<ul>
 				<li><a href="./login.html">Log In</a></li>
 				<li><a href="./register.html">Register</a></li>
@@ -41,6 +41,7 @@
 		<div class="sidebar"></div>
 	</main>
 </body>
+<script type="module" src="./scripts/buildpage.js"></script>
 <script type="module">
 	import { login, getStoredCredentials } from "./scripts/api.js"
 
@@ -59,7 +60,7 @@
 		let user = getStoredCredentials()
 		console.log(user)
 		if (user) {
-
+			window.location.href = "pet.html"
 		}
 	})
 </script>

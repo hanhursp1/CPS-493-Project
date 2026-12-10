@@ -33,7 +33,7 @@ export class Pet {
 		this.speciesID = response.speciesID
 		this.mainColor = hexColor(response.mainColor)
 		this.secondaryColor = hexColor(response.secondaryColor) 
-		this.vairant = response.variant
+		this.variant = response.variant
 
 		// Hunger (PetHunger)
 		this.hunger = response.hunger
@@ -81,18 +81,21 @@ export class Pet {
 		this.speciesID = this.speciesID || "s_stenops"
 		this.mainColor = this.mainColor || "FFFFFFFF"
 		this.secondaryColor = this.secondaryColor || "000000FF"
-		this.variant = this.vairant || 0
+		this.variant = this.variant || 0
 	}
 
 	feed() {
 
 	}
 
-	display() {
-		const species = getSpecies(this.speciesID)
+	async display() {
+		const species = await getSpecies(this.speciesID)
+
+		const speciesDisplay = species.display().replace("{variant}", this.variant)
+		console.log(this.variant)
 
 		return 	`
-			${species.display()}
+			${speciesDisplay}
 			<h5><strong>Name</strong></h5><p class="pet-field">
 				${this.name}
 			</p>

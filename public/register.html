@@ -12,7 +12,7 @@
 		<div class="section-bg section-logo">
 			<h3>Logo Goes Here</h3>
 		</div>
-		<nav class="section-bg">
+		<nav class="section-bg" id="navigation">
 			<ul>
 				<li><a href="./login.html">Log In</a></li>
 				<li><a href="./register.html">Register</a></li>
@@ -33,11 +33,11 @@
 			<div class="section-fg registration">
 				<h2 id="Registration"><b>Register</b> an account</h2>
 				<form id="registration-form">
-					<label for="namefirst">First Name</label>
+					<!-- <label for="namefirst">First Name</label>
 					<input type="text" id="namefirst" name="namefirst">
 					<label for="namelast">Last Name</label>
 					<input type="text" id="namelast" name="namelast">
-					<br>
+					<br> -->
 					<label for="email">e-mail</label>
 					<input type="text" id="email" name="email">
 					<br>
@@ -84,19 +84,32 @@
 		</div>
 	</main>
 </body>
+<script type="module" src="./scripts/buildpage.js"></script>
 <script>
-	document.getElementById("registration-form").addEventListener('submit', (e) => {
+	import {register, isLoggedIn, getStoredCredentials} from "./scripts/api.js"
+
+	document.getElementById("registration-form").addEventListener('submit', async (e) => {
 		e.preventDefault()
 
 		const values = e.target
-		const user = new User({})
-		
-		const confirm = user.confirmPass(values.passwd_conf.value)
-		console.log(user)
-		console.log(confirm)
+		const user = {
+			email: values.email.value,
+			username: values.uname.value,
+			password: values.passwd.value
+		}
 
-		if (confirm) {
-			// Register our user!
+		if (user.password != values.passwd_conf.value) {
+			throw Error("Passwords do not match!")
+		}
+
+		console.log(user)
+
+		await register(user.username, user.password, user.email)
+
+		const new_user = getStoredCredentials()
+		console.log(new_user)
+		if (new_user) {
+			window.location.href = "pet.html"
 		}
 	})
 </script>

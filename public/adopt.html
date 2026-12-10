@@ -12,7 +12,7 @@
 		<div class="section-bg section-logo">
 			<h3>Logo Goes Here</h3>
 		</div>
-		<nav class="section-bg">
+		<nav class="section-bg" id="navigation">
 			<ul>
 				<li><a href="./login.html">Log In</a></li>
 				<li><a href="./register.html">Register</a></li>
@@ -44,11 +44,13 @@
 		<div class="sidebar"></div>
 	</main>
 </body>
+<script type="module" src="./scripts/buildpage.js"></script>
+<script type="module" src="./scripts/redirect.js"></script>
 <script type="module">
 	import {Pet} from "./scripts/pet.js"
 	import {adoptPet} from "./scripts/api.js"
 
-	document.getElementById("adoption-form").addEventListener('submit', (e) => {
+	document.getElementById("adoption-form").addEventListener('submit', async (e) => {
 		e.preventDefault()
 
 		const values = e.target
@@ -62,7 +64,11 @@
 		pet.defaultHunger()
 		console.log(pet)
 
-		adoptPet(pet)
+		const newPet = await adoptPet(pet)
+
+		if (newPet.id) {
+			window.location.href = "pet.html"
+		}
 	})
 </script>
 </html>

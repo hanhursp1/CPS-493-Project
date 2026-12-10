@@ -4,13 +4,18 @@ export const USER_DATA_KEY = "userData"
 // https://www.geeksforgeeks.org/javascript/how-to-make-a-http-request-in-javascript/
 export async function api(link, body = {}, method = "GET") {
 	// Get an API response using our base URL
-	const response = await (await fetch(API_BASE + link, {
-		method: method,
-		body: JSON.stringify(body),
-		headers: {
-			"Content-type": "application/json",
-		}
-	})).json()
+	let response
+	if (method === "GET") {
+		response = await (await fetch(API_BASE + link)).json()
+	} else {
+		response = await (await fetch(API_BASE + link, {
+			method: method,
+			body: JSON.stringify(body),
+			headers: {
+				"Content-type": "application/json",
+			}
+		})).json()
+	}
 	return response
 }
 

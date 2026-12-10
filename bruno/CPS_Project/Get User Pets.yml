@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: http://localhost:3000/api/users/7/pets
+  url: http://localhost:3000/api/users/5/pets
   auth: inherit
 
 settings:

@@ -12,6 +12,7 @@ export class Species {
 		let response = await (await fetch(`/species/${id}/manifest.json`)).json()
 		if (!response) return null
 		response.id = id
+		console.log(response)
 
 		return new Species(response)
 	}
@@ -21,12 +22,12 @@ export class Species {
 	}
 
 	getPath() {
-		return `/species/${id}`
+		return `/species/${this.id}`
 	}
 
-	constructDisplay() {
+	display() {
 		return `<div>
-			<img src="${this.getPath()}/${this.basicSprite}" width="500">
+			<img src="${this.getPath()}/${this.basicSprite}.png" width="500">
 		</div>`
 	}
 }
@@ -34,10 +35,12 @@ export class Species {
 // the same JSON file multiple times
 let speciesCache = {}
 
-export function getSpecies(id) {
+export async function getSpecies(id) {
 	// Get a cached result
 	if (!speciesCache[id]) {
-		speciesCache[id] = Species.fromID(id)
-		return speciesCache[id]
+		speciesCache[id] = await Species.fromID(id)
+		
 	}
+	console.log(speciesCache)
+	return speciesCache[id]
 }

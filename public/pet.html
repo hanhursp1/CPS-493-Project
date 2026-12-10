@@ -6,7 +6,7 @@
 	<link rel="stylesheet" href="style.css">
 	<script type="module" src="scripts/pet.js"></script>
 	<script type="module" src="scripts/api.js"></script>
-	<title>Jim</title>
+	<title>My Pets</title>
 </head>
 <body>
 
@@ -14,7 +14,7 @@
 		<div class="section-bg section-logo">
 			<h3>Logo Goes Here</h3>
 		</div>
-		<nav class="section-bg">
+		<nav class="section-bg" id="navigation">
 			<ul>
 				<li><a href="./login.html">Log In</a></li>
 				<li><a href="./register.html">Register</a></li>
@@ -58,4 +58,30 @@
 		<div class="sidebar"></div>
 	</main>
 </body>
+<script type="module" src="./scripts/buildpage.js"></script>
+<script type="module" src="./scripts/redirect.js"></script>
+<script type="module">
+	import {
+		getStoredCredentials, getPetsOfCurrentUser
+	} from "./scripts/api.js"
+
+	import {Pet} from "./scripts/pet.js"
+
+	const user = getStoredCredentials()
+	const petInfo = document.getElementById("display-pets-here")
+	if (user) {
+		const pets = await getPetsOfCurrentUser()
+		console.log(pets)
+
+		let inner
+
+		pets.forEach(async element => {
+			const pet = new Pet(element)
+			console.log(pet)
+			petInfo.insertAdjacentHTML("afterend", await pet.display())
+		});
+	} else {
+		console.log("You should've been redirected already?")
+	}
+</script>
 </html>
