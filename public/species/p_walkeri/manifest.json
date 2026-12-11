@@ -1,6 +1,7 @@
 {
 	"genus": "Parasaurolophus",
 	"species": "Walkeri",
+	"basicSprite": "fg/{variant}",
 	"layers": [
 		{
 			"name": "fg",

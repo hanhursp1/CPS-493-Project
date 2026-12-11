@@ -4,7 +4,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="stylesheet" href="style.css">
-	<script type="module" src="./scripts/user.js"></script>
+	<!-- <script type="module" src="./scripts/user.js"></script> -->
 	<title>Register</title>
 </head>
 <body>
@@ -85,7 +85,7 @@
 	</main>
 </body>
 <script type="module" src="./scripts/buildpage.js"></script>
-<script>
+<script type="module">
 	import {register, isLoggedIn, getStoredCredentials} from "./scripts/api.js"
 
 	document.getElementById("registration-form").addEventListener('submit', async (e) => {

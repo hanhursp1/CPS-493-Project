@@ -78,6 +78,6 @@ export async function adoptPet(pet) {
 	}
 	return await api(`/pets/adopt`, {
 		user: user,
-		pet: pet
+		pet: pet.toJSON()
 	}, "POST")
 }

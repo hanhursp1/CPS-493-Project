@@ -72,7 +72,7 @@ export class Pet {
 	}
 
 	defaultHunger() {
-		this.hunger = 0
+		this.hunger = 250
 		this.lastFed = Math.floor(Date.now() / 1000)
 		this.hungerRate = 3600
 	}
