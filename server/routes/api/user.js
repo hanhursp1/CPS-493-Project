@@ -1,8 +1,8 @@
 import express from 'express'
-import { UserAPI } from '../models/user_api.js'
-import { PetAPI } from '../models/pet_api.js'
+import { UserAPI } from '../../models/user_api.js'
+import { PetAPI } from '../../models/pet_api.js'
 
-export const user_routes = express.Router()
+const user_routes = express.Router()
 
 user_routes.get('/', async (req, res) => {
 	try {
@@ -67,3 +67,5 @@ user_routes.get('/:userID/pets', async (req, res) => {
 		res.status(401).send({message: err.message})
 	}
 })
+
+export default user_routes

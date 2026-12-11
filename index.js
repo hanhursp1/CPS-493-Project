@@ -17,10 +17,13 @@ app.use(function(req, res, next) {
 app.use(express.static(path.join(process.cwd(), 'public')))
 
 // API paths
-import {user_routes} from './server/routes/user.js'
-app.use("/api/users", user_routes)
-import {pet_routes} from './server/routes/pet.js'
-app.use("/api/pets", pet_routes)
+import user_api from './server/routes/api/user.js'
+app.use("/api/users", user_api)
+import pet_api from './server/routes/api/pet.js'
+app.use("/api/pets", pet_api)
+
+import pet_routes from './server/routes/pet.js'
+app.use("/pets", pet_routes)
 
 const PORT = process.env.PORT || 3000
 app.listen(PORT, () => console.log(`Server started on port ${PORT}!!`))

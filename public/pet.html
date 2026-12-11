@@ -4,8 +4,23 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="stylesheet" href="style.css">
-	<script type="module" src="scripts/pet.js"></script>
-	<script type="module" src="scripts/api.js"></script>
+	<!-- <script type="module" src="./scripts/pet.js"></script>
+	<script type="module" src="./scripts/api.js"></script> -->
+	<script type="module">
+		import {feedPet} from "./scripts/api.js"
+		import {Pet} from "./scripts/pet.js"
+
+		// https://stackoverflow.com/questions/59692171/how-to-call-javascript-functions-inside-a-script-type-module-from-html-eleme
+		window.feed = async (id, amount) => {
+			const newInfo = new Pet(await feedPet(id, amount))
+			if (newInfo) {
+				const hunger = document.getElementById(`hunger-${id}`)
+				if (hunger) {
+					hunger.innerHTML = newInfo.hunger
+				}
+			}
+		}
+	</script>
 	<title>My Pets</title>
 </head>
 <body>

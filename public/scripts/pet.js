@@ -105,11 +105,10 @@ export class Pet {
 			<h5><strong>Description</strong></h5><p class="pet-field">
 				This is a placeholder!
 			</p>
-			<h5><strong>Hunger Level</strong></h5><p class="pet-field">
+			<h5><strong>Hunger Level</strong></h5><p class="pet-field" id="hunger-${this.id}">
 				${this.calculateHunger()}
-				<br>
-				<button onclidk="feedPet(${this.id}, 5)">Feed Me!</button>
 			</p>
+			<button onclick="feed(${this.id}, 5)">Feed Me!</button>
 		`
 	}
 }

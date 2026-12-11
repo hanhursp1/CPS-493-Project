@@ -89,6 +89,6 @@ Connect to the frontend at `http://localhost:3000/`
 
 ## Improvements that could be made
 
-Honestly, I'd rewrite the entire frontend in typescript with something like vite or svelte, and maybe also rewrite the backend with something like actix-web. I absolutely CANNOT stand dynamic typing, the speed of prototyping is easily outmatched by the sheer number of runtime bugs that could be caught at compile time. It's like vibe coding at the interpreter level and I hate it so so so so much.
+Honestly, I'd rewrite the entire frontend in typescript with something like vue or svelte or react, and maybe also rewrite the backend with something like actix-web. I feel as though the dynamic typing aspect of javascript meant I spent a lot more time debugging obscure bugs and looking for spelling mistakes than I did actually writing code, and with my fat fingers that meant a LOT of time having to find spelling mistakes.
 
-Also, everything is still a placeholder asset. I was hoping I'd have the drive to make some actual art myself but I never got around to it. I was hoping to have customizable pets with unique colors and complex layering and rendering effects.
+Also, everything is still uses placeholder assets. I was hoping I'd have the drive to make some actual art myself but I never got around to it. I was hoping to have customizable pets with unique colors and complex layering and rendering effects, and every time the user adopts a pet they'd have a unique set of traits. I'm not entirely sure how to achieve custom routing through a plain HTML frontend, though I could probably implement it using express to serve template pages instead of just having every page be static.
