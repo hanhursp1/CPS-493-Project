@@ -1,0 +1,111 @@
+digraph {
+    node [fontsize=12.0]
+    rankdir=LR
+
+//     STUDENT [label=<
+// <table border="0" cellborder="0" cellspacing="0">
+//     <tr><td port="CLASSNAME">USER</td></tr>
+//     <tr><td port="ID" align="left"><u><b>UserID</b></u></td></tr>
+//     <tr><td align="left">Name (FirstName, LastName)</td></tr>
+//     <tr><td align="left">Email</td></tr>
+//     <tr><td port="TUTORIDS" align="left"><u><b>{TutorIDs} (relation)</b></u></td></tr>
+// </table>
+//     > shape=box]
+
+//     TUTOR [label=<
+// <table border="0" cellborder="0" cellspacing="0">
+//     <tr><td port="CLASSNAME">TUTOR</td></tr>
+//     <tr><td port="ID" align="left"><u><b>TutorID</b></u></td></tr>
+//     <tr><td align="left">Name (FirstName, LastName)</td></tr>
+//     <tr><td align="left">Specialty</td></tr>
+//     <tr><td port="STUDENTIDS" align="left"><u><b>{StudentIDs} (relation)</b></u></td></tr>
+// </table>
+//     > shape=box]
+
+//     STUDENT -> TUTOR [
+//         dir=both
+//         minlen=5
+//         headlabel="Booked By"
+//         taillabel="Books With"
+//         arrowhead=oinvtee
+//         arrowtail=oinvodot
+//     ]
+
+        USER [label=<
+    <table border="0" cellborder="0" cellspacing="0">
+        <tr><td port="CLASSNAME">User</td></tr>
+        <tr><td port="ID" align="left"><u><b>id</b></u></td></tr>
+        <tr><td align="left">username</td></tr>
+        <tr><td align="left">email</td></tr>
+        <tr><td align="left">passwordHash</td></tr>
+    </table>
+        > shape=box]
+
+        PET [label=<
+    <table border="0" cellborder="0" cellspacing="0">
+        <tr><td port="CLASSNAME">Pet</td></tr>
+        <tr><td port="ID" align="left"><u><b>id</b></u></td></tr>
+        <tr><td port="OWNERID" align="left"><u><b>ownerID</b></u></td></tr>
+        <tr><td align="left">name</td></tr>
+        <tr><td align="left">timeBorn</td></tr>
+    </table>
+        > shape=box]
+
+        PETHUNGER [label=<
+    <table border="0" cellborder="0" cellspacing="0">
+        <tr><td port="CLASSNAME">PetHunger</td></tr>
+        <tr><td port="PETID" align="left"><u><b>petID</b></u></td></tr>
+        <tr><td align="left">hunger</td></tr>
+        <tr><td align="left">lastFed</td></tr>
+        <tr><td align="left">hungerRate</td></tr>
+    </table>
+        > shape=box]
+
+        PETAPPERANCE [label=<
+    <table border="0" cellborder="0" cellspacing="0">
+        <tr><td port="CLASSNAME">PetAppearance</td></tr>
+        <tr><td port="PETID" align="left"><u><b>petID</b></u></td></tr>
+        <tr><td align="left">speciesID</td></tr>
+        <tr><td align="left">mainColor</td></tr>
+        <tr><td align="left">secondaryColor</td></tr>
+        <tr><td align="left">variant</td></tr>
+    </table>
+        > shape=box]
+
+    USER -> PETAPPERANCE [
+        dir=both
+        minlen=5
+        // headlabel="Adopted By"
+        taillabel="Adopts"
+        arrowhead=none
+        arrowtail=teetee
+    ]
+
+    PETAPPERANCE -> PET [
+        dir=both
+        minlen=5
+        headlabel="Adopted By"
+        // taillabel="Adopts"
+        arrowhead=oinvdot
+        arrowtail=none
+    ]
+
+    USER -> PETHUNGER [
+        dir=both
+        minlen=5
+        headlabel=""
+        taillabel="Feeds"
+        arrowhead=none
+        arrowtail=teetee
+    ]
+
+    PETHUNGER -> PET [
+        dir=both
+        minlen=5
+        headlabel="Fed By"
+        taillabel=""
+        arrowhead=oinvdot
+        arrowtail=none
+    ]
+
+}

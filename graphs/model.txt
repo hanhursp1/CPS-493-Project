@@ -1,0 +1,4 @@
+A User can Adopt any number of Pets
+A Pet must be Adopted by a single User
+A User can Feed any number of Pets
+A Pet can be fed by any number of Users
